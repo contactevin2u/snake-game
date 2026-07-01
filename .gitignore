@@ -1,0 +1,10 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log
+
+# Dependencies (not needed for this project, but safe to keep)
+node_modules/
+
+# Vercel
+.vercel
