@@ -1,30 +1,38 @@
-# 🐍 Snake Game
+# 🐍 Multiplayer Snake
 
-A classic Snake game built with plain HTML, CSS, and JavaScript (canvas).
-No frameworks, no build step — just open and play.
+Online, real-time multiplayer Snake. Everyone who opens the link joins the
+**same shared arena**. Last snake standing wins the round; wins are tracked
+on a live leaderboard.
+
+Built with plain HTML/CSS/JS on the client and a small Node.js
+(Express + WebSocket) authoritative server.
 
 ## Play locally
 
-Double-click `index.html`, or run a tiny local server:
-
 ```bash
-# Python 3
-python -m http.server 8000
-# then open http://localhost:8000
+npm install
+npm start
+# then open http://localhost:3000 in two browser tabs to play against yourself
 ```
 
 ## Controls
 
-- **Arrow keys** or **WASD** — move
-- **Space** — pause / resume
+- **Arrow keys** or **WASD** — steer your snake
+- Crash into a wall, another snake, or yourself and you're out for the round
 
-## Deploy
+## Deploy (Render — Web Service)
 
-This is a static site. It deploys as-is to Vercel, Render, GitHub Pages,
-or any static host. See the deployment guide.
+This needs a running server, so deploy it as a **Web Service** (not a static site):
+
+- **Build Command:** `npm install`
+- **Start Command:** `node server.js`
+
+Render provides the `PORT` automatically; the server reads `process.env.PORT`.
 
 ## Files
 
+- `server.js` — authoritative game server (game loop + WebSocket sync)
+- `package.json` — dependencies and start script
 - `index.html` — page markup
 - `style.css` — styling
-- `game.js` — game logic
+- `game.js` — client (draws server state, sends input)

@@ -3,31 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Snake Game</title>
+  <title>Multiplayer Snake</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="game-wrapper">
-    <h1>🐍 Snake</h1>
+  <div class="app">
+    <div class="game-wrapper">
+      <h1>🐍 Multiplayer Snake</h1>
+      <p class="status" id="status">Connecting…</p>
 
-    <div class="scoreboard">
-      <div>Score: <span id="score">0</span></div>
-      <div>Best: <span id="best">0</span></div>
-    </div>
+      <canvas id="board" width="480" height="480"></canvas>
 
-    <canvas id="board" width="400" height="400"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="overlay-inner">
+          <h2 id="overlay-title">Loading…</h2>
+          <p id="overlay-text"></p>
+        </div>
+      </div>
 
-    <div id="overlay" class="overlay">
-      <div class="overlay-inner">
-        <h2 id="overlay-title">Press Start</h2>
-        <p id="overlay-text">Use arrow keys or WASD to move</p>
-        <button id="start-btn">Start Game</button>
+      <div class="controls">
+        <p>Arrow keys / WASD to steer · Last snake alive wins the round</p>
       </div>
     </div>
 
-    <div class="controls">
-      <p>Arrow keys / WASD to move &middot; Space to pause</p>
-    </div>
+    <aside class="sidebar">
+      <h2>Leaderboard</h2>
+      <ol id="leaderboard" class="leaderboard"></ol>
+      <p class="hint">Share this page's link with friends —<br />everyone who opens it joins the same arena.</p>
+    </aside>
   </div>
 
   <script src="game.js"></script>
